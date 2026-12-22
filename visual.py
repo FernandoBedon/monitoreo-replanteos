@@ -80,7 +80,7 @@ def get_color(name): return DT_COLORS.get(name,'#64748b')
 def display_state(name): return 'NO HAY PLANO DE REPLANTEOS' if name=='NO HAY PRP' else name
 
 def header_html():
-    logo=(Path(__file__).resolve().parent/'assets'/'pluz.webp').read_bytes()
+    logo=(Path(__file__).resolve().parent/'pluz.webp').read_bytes()
     b64=b64encode(logo).decode('ascii')
     return ('<div class="dt-header"><div class="dt-header-copy"><div class="dt-area">DATOS TÉCNICOS</div>'
             '<div class="dt-title">MONITOREO Y CONTROL DE REPLANTEOS</div></div>'
