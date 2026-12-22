@@ -1,0 +1,107 @@
+DATOS TÉCNICOS
+MONITOREO Y CONTROL DE REPLANTEOS — V3.8
+========================================
+Dashboard de una sola página: CONTROL GENERAL, TIPOS DE OBSERVACIÓN
+y CONTROL DE OBRAS (opcional). No modifica el Excel.
+
+INICIO RÁPIDO — WINDOWS, SIN ENTORNO VIRTUAL
+1. Extrae todo el ZIP y abre la carpeta Monitoreo_Replanteos_V3_8 en VS Code.
+2. Si ya tienes las bibliotecas en Python 3.12, ejecuta:
+   py -3.12 -m streamlit run dashboard_odm.py
+3. Si aparece un error de bibliotecas ausentes o versiones incompatibles:
+   py -3.12 -m pip install -r requirements.txt --upgrade
+   py -3.12 -m streamlit run dashboard_odm.py
+4. Abre http://localhost:8501 o el puerto indicado.
+   Mantén la terminal abierta para que funcione el enlace.
+También puedes usar INICIAR_DASHBOARD.bat (no crea entorno virtual).
+
+CARGA DEL EXCEL
+- Selecciona Cargar Excel / CSV en el panel izquierdo.
+- Selecciona hoja y fila de encabezados.
+- Confirma columnas Estado de dibujo DT, LCL Obras, Proyecto/PTO y
+  Tipos de observación (se intenta detectar los encabezados automáticamente).
+- El filtro Proyecto/PTO afecta a los indicadores, tablas y gráficos de
+  los tres apartados. Sin selección, se incluyen todos los proyectos.
+- Se cuentan filas con LCL Obras no vacío (no proyectos ni LCL únicos).
+  No se eliminan duplicados.
+- Los siete estados son ACTUALIZADO, DESESTIMADO, EN EJECUCION DE OBRA,
+  EN PROCESO, NO HAY PRP, OBSERVADO y PLANOS IDENTIFICADOS.
+  NO HAY PRP se muestra como NO HAY PLANO DE REPLANTEOS. Ambas formas
+  se agrupan en el mismo estado; no intervienen en el control por fechas.
+  Si aparecen otros estados o vacíos, se incluyen y se advierte para no
+  alterar silenciosamente el total del Excel.
+- Se normalizan espacios/mayúsculas/tildes del estado; la tabla de valores
+  originales permite verificar las variantes.
+
+DISEÑO EJECUTIVO
+- DATOS TÉCNICOS como encabezado principal y MONITOREO Y CONTROL DE
+  REPLANTEOS como título de la página. Logo de PLUZ integrado.
+- Ocho tarjetas neutras en dos filas: total y siete estados, solo con
+  cantidades, sin porcentajes ni acentos de color. No se repite ACTUALIZADO.
+- Control general: únicamente anillo con porcentajes y una leyenda
+  lateral de todos los estados, cantidades y participaciones. El anillo
+  y su leyenda se ordenan por cantidad de mayor a menor, agrupando
+  visualmente los segmentos pequeños. Los
+  sectores pequeños se consultan en la leyenda para evitar superposición.
+- Tabla dinámica y exportación disponibles en un desplegable.
+- Tipos de observación: únicamente barras horizontales a todo el ancho,
+  con cantidades y separación vertical ajustada al texto de las categorías.
+  Se puede alternar Solo OBSERVADO / Todos los estados. Para más de 12
+  tipos se selecciona el número de tipos mostrado.
+- Control de obras: anillo con cantidades y las definiciones solicitadas.
+  Las tarjetas explicativas son neutras; los pequeños marcadores vinculan
+  cada explicación con el sector. El criterio de fechas futuras se mantiene sin mostrar la nota debajo de la leyenda.
+- El panel de configuración inicia cerrado para presentar en pantalla
+  completa. Ábrelo con la flecha de la esquina superior izquierda para
+  cargar el Excel, seleccionar columnas o cambiar la fecha de corte.
+- Sin porcentajes superpuestos ni avisos adicionales en el pie.
+- Se mantienen los colores de los estados, incluido magenta para
+  PLANOS IDENTIFICADOS. Las cifras y los filtros siguen siendo dinámicos.
+- Si hay varios tipos por celda, activa la separación por punto y coma,
+  barra vertical, salto de línea o coma según corresponda. Cada par
+  fila–tipo se cuenta una vez.
+
+CONTROL DE OBRAS
+- En CONTROL DE OBRAS, activa o desactiva Mostrar gráficos de obras.
+- Confirma en el panel izquierdo las columnas Fecha de ejecución de la
+  reforma y Fecha de replanteo disponible. Fecha de corte: hoy (Lima),
+  configurable. Se cuentan filas de LCL Obras no vacías en el mismo
+  filtro del control general, NO obras únicas.
+- Obras por ejecutar: fecha de ejecución vacía o posterior al corte.
+- Obras ejecutadas sin replanteo: ejecución en o antes del corte;
+  fecha de replanteo vacía o posterior al corte (aún no entregado).
+- Las fechas inválidas que impiden clasificar quedan fuera y se advierte.
+- No se usan los estados DT, incluido NO HAY PRP, para estas dos reglas.
+- El anillo de obras incluye solo esas dos categorías, no toda la base.
+- Se admiten fechas de Excel, fechas DD/MM/AAAA y AAAA-MM-DD.
+
+VALIDACIÓN DE OBRAS Y OBSERVACIONES
+- Las obras sin replanteo se calculan por fechas en todos los estados DT.
+  La observación "Falta plano de replanteo" es una categoría registrada,
+  normalmente filtrada a OBSERVADO. Son indicadores diferentes.
+- En CONTROL DE OBRAS, abre Validar coincidencias entre obras y
+  observaciones. Selecciona el tipo de tu base para verificarlo.
+- La validación cruza las mismas filas LCL filtradas: coincidencias,
+  pendientes fuera de la observación y observaciones fuera del pendiente.
+  También muestra el conteo del tipo en todos los estados.
+- El desglose por estado DT permite comprobar cuántas pendientes
+  tienen NO HAY PLANO DE REPLANTEOS, ACTUALIZADO, etc. Se advierte si
+  hay pendientes con ACTUALIZADO o DESESTIMADO para revisión de datos.
+- Descarga el Excel de validación: resumen, desglose, registros LCL
+  correspondientes y criterios del cálculo. La fecha de corte se
+  conserva en configuración y en el reporte, no en la página principal.
+- Se preservan los criterios de conteo de la V3.4. No se restan ni
+  reclasifican casos automáticamente al detectar discrepancias.
+
+DATOS DE REFERENCIA
+La presentación abre con los totales consolidados de las cuatro capturas
+proporcionadas: 20,872 registros, 97 observaciones, 7,266 obras por ejecutar
+y 2,003 ejecutadas sin replanteo. Se usan directamente los totales, sin
+generar filas de LCL, proyectos, fechas ni cruces inexistentes.
+No se incluye un aviso adicional en la página principal. El panel de
+configuración identifica la fuente como Datos de referencia. Para analizar
+por proyecto, cambiar el alcance de observaciones, calcular por fecha o
+validar coincidencias, selecciona Cargar Excel / CSV con los datos reales.
+
+V3.8: logo de Pluz recuperado del dashboard anterior, incluido en assets/pluz.webp.
+Se mantiene DATOS TÉCNICOS como encabezado principal.
